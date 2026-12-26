@@ -21,9 +21,20 @@ public class SquareRootDecompostion {
         // for finding range sum divide the range in 3 parts
         // left block sum --- (full middle block sum) --- right block sum
 
+        int leftBlock = l/blockSize;
+        int rightBlock = r/blockSize;
+
+        // if left and right are in the same block then iterate on nums from left to right
+        if (leftBlock == rightBlock) {
+            int sum = 0;
+            for (int i = l; i <= r; i++) {
+                sum += nums[i];
+            }
+            return sum;
+        }
+
         // for left sum you need to find the end of left block (--L---E)
         // the start of block is block_no*blockSize so end would be blockStart + blockSize - 1
-        int leftBlock = l/blockSize;
         int leftEnd = leftBlock*blockSize + blockSize - 1;
         int leftBlockSum = 0;
         for (int i = l; i <= leftEnd; i++) {
@@ -32,7 +43,6 @@ public class SquareRootDecompostion {
 
         // for right sum you need to find the start of right block (S--R---)
         // the start of block is block_no*blockSize
-        int rightBlock = r/blockSize;
         int rightStart = rightBlock*blockSize;
         int rightBlockSum = 0;
         for (int i = rightStart; i <= r; i++) {
